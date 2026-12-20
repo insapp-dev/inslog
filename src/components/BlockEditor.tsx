@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useCreateBlockNote } from "@blocknote/react";
 import { BlockNoteView } from "@blocknote/mantine";
-import { BlockNoteSchema, defaultBlockSpecs } from "@blocknote/core";
 import type { Block, PartialBlock } from "@blocknote/core";
 import { prepareImage } from "@/lib/image-compress";
 import { uploadFile, type ClientStorageProvider } from "@/lib/upload-client";
+import { sanitizeBlocks, editorSchema } from "@/lib/blocks-sanitize";
 import "@blocknote/core/fonts/inter.css";
 import "@blocknote/mantine/style.css";
 import { useT } from "@/components/i18n-provider";
@@ -18,14 +18,6 @@ type Props = {
   storageProvider: ClientStorageProvider;
 };
 
-// 只去掉待办和折叠块：个人博客用不到这两种交互块。
-// 文件、音频、视频保留——附件就靠这些块插在正文里，不再单独做附件列表。
-const blockSpecs = { ...defaultBlockSpecs };
-for (const key of ["checkListItem", "toggleListItem"]) {
-  delete (blockSpecs as Record<string, unknown>)[key];
-}
-const editorSchema = BlockNoteSchema.create({ blockSpecs });
-
 // BlockNote 编辑器：内容一变就把当前块数组交给父组件，什么时候写库由父组件决定
 export default function BlockEditor({
   initialBlocks,
@@ -34,12 +26,16 @@ export default function BlockEditor({
 }: Props) {
   const t = useT();
   const [dark, setDark] = useState(false);
+  // 库里的正文可能不符合当前 schema（老版本数据、手工导入、未知块类型等）。
+  // 先过一遍清洗，坏块就地降级成安全段落；useMemo 保证只在内容真变了才重算，
+  // 否则父组件每次 render 都会把新数组传给 useCreateBlockNote，触发编辑器重建。
+  const safeBlocks = useMemo(() => sanitizeBlocks(initialBlocks), [initialBlocks]);
   // 注意：BlockNote 要求 initialContent 是非空数组，新建文章传 [] 会直接抛错。
   // 传 undefined 时它自己会生成一个空段落。
   const editor = useCreateBlockNote({
     schema: editorSchema,
     initialContent:
-      initialBlocks.length > 0 ? (initialBlocks as PartialBlock[]) : undefined,
+      safeBlocks.length > 0 ? (safeBlocks as PartialBlock[]) : undefined,
     // 图片/文件/音视频都按当前存储方案上传，数据库里只留 URL。
     // 图片先降采样再走图片通道（10MB）；其余文件不限类型，走附件通道（50MB）。
     uploadFile: async (file: File) => {

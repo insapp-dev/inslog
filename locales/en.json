@@ -565,5 +565,8 @@
   "文章导出": "Export posts",
   "下载 Markdown": "Download Markdown",
   "正在导出…": "Exporting…",
-  "导出失败，请稍后再试": "Export failed, please try again"
+  "导出失败，请稍后再试": "Export failed, please try again",
+  "正文已重置为空白文档，可以重新编辑后保存": "Content has been reset to a blank document. You can edit and save again.",
+  "正文加载失败，原始数据格式可能不正确。": "Failed to load content. The stored data may be in an invalid format.",
+  "以空白文档继续编辑": "Continue editing with a blank document"
 }

@@ -15,6 +15,7 @@ import {
 } from "./revision-actions";
 import type { RevisionDetail, RevisionSummary } from "@/lib/revisions";
 import { useT } from "@/components/i18n-provider";
+import EditorErrorBoundary from "@/components/EditorErrorBoundary";
 
 type Props = {
   slug: string | null;
@@ -231,6 +232,16 @@ export default function WriteClient({
     clearDraft();
     setSaveStatus(null);
     setRestoredDraft(null);
+  };
+
+  // 编辑器万一仍抛错（清洗没兜住的极少数情况），给用户一条退路：
+  // 换成空白文档重新挂载，并清掉 ref 里的脏块，免得保存时又把坏数据写回库。
+  const recoverEmptyEditor = (reset: () => void) => {
+    blocksRef.current = [];
+    setEditorInitialBlocks([]);
+    setEditorKey((k) => k + 1);
+    setHint(t("正文已重置为空白文档，可以重新编辑后保存"));
+    reset();
   };
 
   const toggleTag = (tag: string) => {
@@ -499,14 +510,29 @@ export default function WriteClient({
       </div>
 
       <div className="write-editor">
-        <BlockEditor
-          key={editorKey}
-          storageProvider={storageProvider}
-          initialBlocks={editorInitialBlocks}
-          onChange={(blocks) => {
-            blocksRef.current = blocks;
-          }}
-        />
+        <EditorErrorBoundary
+          fallback={(reset) => (
+            <div className="notice">
+              <div>{t("正文加载失败，原始数据格式可能不正确。")}</div>
+              <button
+                type="button"
+                className="btn btn-outline-light btn-plain rounded-0 mt-2"
+                onClick={() => recoverEmptyEditor(reset)}
+              >
+                {t("以空白文档继续编辑")}
+              </button>
+            </div>
+          )}
+        >
+          <BlockEditor
+            key={editorKey}
+            storageProvider={storageProvider}
+            initialBlocks={editorInitialBlocks}
+            onChange={(blocks) => {
+              blocksRef.current = blocks;
+            }}
+          />
+        </EditorErrorBoundary>
       </div>
 
       {/* 先选可见性，按钮在它下面（都靠左），按钮文案跟着可见性变 */}

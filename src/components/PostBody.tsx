@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useCreateBlockNote } from "@blocknote/react";
 import { BlockNoteView } from "@blocknote/mantine";
 import type { Block, PartialBlock } from "@blocknote/core";
+import { sanitizeBlocks } from "@/lib/blocks-sanitize";
+import { blocksToLines } from "@/lib/block-text";
+import EditorErrorBoundary from "@/components/EditorErrorBoundary";
 import "@blocknote/core/fonts/inter.css";
 import "@blocknote/mantine/style.css";
 
@@ -15,16 +18,31 @@ export default function PostBody({ blocks }: { blocks: Block[] }) {
   useEffect(() => setMounted(true), []);
 
   if (!mounted) return null;
-  return <ReadonlyEditor blocks={blocks} />;
+  // 万一编辑器仍渲染失败，降级成纯文本，读者至少还能看到正文。
+  return (
+    <EditorErrorBoundary
+      fallback={
+        <div className="bn-readonly">
+          {blocksToLines(blocks).map((line, i) => (
+            <p key={i}>{line || "\u00a0"}</p>
+          ))}
+        </div>
+      }
+    >
+      <ReadonlyEditor blocks={blocks} />
+    </EditorErrorBoundary>
+  );
 }
 
 function ReadonlyEditor({ blocks }: { blocks: Block[] }) {
   const [dark, setDark] = useState(false);
+  // 和编辑页共用同一套清洗：库里的坏块不能让只读页也崩成 "can't load"。
+  const safeBlocks = useMemo(() => sanitizeBlocks(blocks), [blocks]);
   const editor = useCreateBlockNote({
     // BlockNote 的 initialContent 不能是空数组（传 [] 会抛错），
     // 空文章传 undefined，让它自己生成一个空段落。
     initialContent:
-      blocks.length > 0 ? (blocks as PartialBlock[]) : undefined,
+      safeBlocks.length > 0 ? (safeBlocks as PartialBlock[]) : undefined,
   });
 
   useEffect(() => {
