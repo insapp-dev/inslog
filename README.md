@@ -1,3 +1,5 @@
+[English](README.en.md) | 中文
+
 # inslog
 
 [![npm version](https://img.shields.io/npm/v/@insapp-dev/inslog)](https://www.npmjs.com/package/@insapp-dev/inslog)
@@ -8,7 +10,7 @@
 
 **归属权在你手里。** 内容在 MongoDB，文件在 Vercel Blob / S3 / 本地磁盘，邮件走 Resend / SMTP。服务可换，配置由你自己保存。公开部署需在页脚保留源码链接。
 
-**在线演示**：[inslog.insapp.tech](https://inslog.insapp.tech) · **使用教程**：[从认识到部署的六篇入门指南](https://inslog.insapp.tech/posts/start-01-know-and-prepare)（[仓库文档](docs/)）
+**在线演示**：[inslog.insapp.tech](https://inslog.insapp.tech) · **使用教程**：[从认识到部署的六篇入门指南](https://inslog.insapp.tech/posts/start-01-know-and-prepare)（[仓库文档](docs/) · [English Docs](docs/en/)）
 
 安装：`npm i @insapp-dev/inslog`
 
