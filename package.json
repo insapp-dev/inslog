@@ -1,6 +1,6 @@
 {
   "name": "@insapp-dev/inslog",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "A minimal self-hosted blog app built with Node.js + Next.js: let authors focus on writing, and readers focus on reading.",
   "license": "MIT",
   "repository": {
