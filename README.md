@@ -1,81 +1,81 @@
-[English](README.en.md) | 中文
+English | [中文](README.zh-CN.md)
 
 # inslog
 
 [![npm version](https://img.shields.io/npm/v/@insapp-dev/inslog)](https://www.npmjs.com/package/@insapp-dev/inslog)
 
-一个基于 Node.js + Next.js 的 Blog APP：让作者专注于写作，让读者专注于阅读。
+A Node.js + Next.js blog app: let authors focus on writing, and readers focus on reading.
 
-**路径短、界面干净、默认安全。** 单用户、单站点、纯自用；没有账号系统、密码、追踪、评论、推荐算法、弹窗和花哨装饰。不做多用户、后台、社交、统计，也没有主题模板。
+**Short URLs, clean UI, secure by default.** Single user, single site, for personal use only. No account system, no passwords, no tracking, no comments, no recommendation algorithm, no pop-ups, no flashy decoration. No multi-user, no admin dashboard, no social features, no analytics, no theme templates.
 
-**归属权在你手里。** 内容在 MongoDB，文件在 Vercel Blob / S3 / 本地磁盘，邮件走 Resend / SMTP。服务可换，配置由你自己保存。公开部署需在页脚保留源码链接。
+**Your data stays yours.** Content lives in MongoDB, files in Vercel Blob / S3 / local disk, email via Resend / SMTP. Swap providers whenever you want; you keep your own config. Public deployments must keep the source-code link in the footer.
 
-**在线演示**：[inslog.insapp.tech](https://inslog.insapp.tech) · **使用教程**：[从认识到部署的六篇入门指南](https://inslog.insapp.tech/posts/start-01-know-and-prepare)（[仓库文档](docs/) · [English Docs](docs/en/)）
+**Live demo**: [inslog.insapp.tech](https://inslog.insapp.tech) · **Getting started**: [six-part beginner's guide in English](docs/README.md) ([中文文档](docs/README.zh-CN.md))
 
-安装：`npm i @insapp-dev/inslog`
+Install: `npm i @insapp-dev/inslog`
 
-## 适合谁
+## Who it's for
 
-一个人写、一个人用，想要路径短、界面干净、数据完全掌握在自己手里——inslog 正合适。如果你需要评论、会员、多作者、可视化装修或换模板，它刻意不做这些，可能不适合你。
+You write alone, run the site alone, and want short URLs, a clean UI, and full control over your data — inslog fits. If you need comments, memberships, multiple authors, visual customization, or swappable templates, it deliberately doesn't do those and probably isn't for you.
 
-## 能做什么
+## What it does
 
-- 首页时间线：日期 + 标题，支持搜索、标签、分页；公开文章 6 个月内标 `new`，置顶只调排序。
-- 文章：草稿 / 私有 / 公开三态；访客只读公开内容，草稿和私有直接访问 404。删除只做标记、不真删；每次保存留版本快照，可对比正文并恢复到历史时刻。
-- 编辑器：BlockNote，支持标题、列表、引用、代码块、表格、图片，以及文件 / 音频 / 视频块；编辑内容自动暂存到本机，误关页面可找回，`Ctrl/Cmd+S` 保存。
-- 标签与地址：标签手动创建，没人引用就删，可重命名 / 合并且旧链接自动跳转；slug 自动生成，也可自己填。
-- 登录：Passkey 主，TOTP 辅；两把钥匙都丢了用 `RECOVERY_TOKEN`。凭据变更走一次性邮件确认，登录成功会给通知邮箱发一封提醒。
-- 设置：分站点信息、外观、阅读与写作、链接、安全五组；含 SEO、搜索引擎站点验证（自行添加任意条，输出 HTML meta 标签）、每页文章数、自动暂存间隔、版本保留数、社交链接、页脚合规链接（ICP 等），主题和界面语言即改即生效。
-- 数据备份：设置页申请一次性邮件链接下载备份，含文章 / 标签 / 设置三个集合，为 MongoDB 标准格式，可直接导入恢复；每月访问时提醒备份一次。
-- Markdown 导出：设置页登录后一键下载全部公开文章的 .md 压缩包，每篇一个文件、附标题 / 日期 / 标签 / 原文链接，适合导入 AI 知识库或文档系统；草稿、私有、已删除文章不导出。
-- 输出：RSS、sitemap、robots.txt、自定义 404；只输出公开文章。
+- **Home timeline**: date + title, with search, tags, and pagination; public posts are marked `new` within 6 months, pinned posts only change sort order.
+- **Posts**: draft / private / public; visitors only see public content, drafts and private posts return 404. Deletion is a soft delete; every save creates a version snapshot so you can diff and restore to any earlier point.
+- **Editor**: BlockNote, with headings, lists, quotes, code blocks, tables, images, and file / audio / video blocks; edits are auto-saved locally so an accidental tab close won't lose them, and `Ctrl/Cmd+S` saves to the server.
+- **Tags and slugs**: tags are created manually and removed when unused; they can be renamed or merged with old links redirecting automatically. Slugs are generated automatically or entered by hand.
+- **Sign-in**: Passkey primary, TOTP secondary; if both are lost, use `RECOVERY_TOKEN`. Credential changes require one-time email confirmation, and every successful sign-in sends a notice to the notification email.
+- **Settings**: five groups — Site Info, Appearance, Reading & Writing, Links, Security; includes SEO, search engine verification (add any number of entries, output as HTML meta tags), posts per page, autosave interval, version retention, social links, and footer compliance links (ICP etc.). Theme and UI language apply instantly.
+- **Data backup**: request a one-time email link in Settings to download a backup containing the posts / tags / settings collections in standard MongoDB format, ready to import back. A reminder is sent once a month on visit.
+- **Markdown export**: once signed in, download a `.md` zip of all public posts from Settings — one file per post with title / date / tags / original URL, ideal for importing into an AI knowledge base or docs system. Drafts, private, and deleted posts are excluded.
+- **Feeds & files**: RSS, sitemap, robots.txt, custom 404; public posts only.
 
-## 部署
+## Deployment
 
-推荐 Vercel：把 Production Branch / Branch Tracking 设为 `main`，避免推 `nightly` 影响正式站点。
+Vercel is recommended: set **Production Branch / Branch Tracking** to `main` so pushing to `nightly` won't affect your live site.
 
-1. 导入 `insapp-dev/inslog`，Framework Preset 选 Next.js，根目录留空，Deploy。
-2. 打开 `/setup`，填数据库地址、库名、`RP_ID`、`ORIGIN`，选发信 / 存储方案，点「生成 .env 文件」。
-3. 把下载的 `.env` 导入 Vercel 环境变量，重新部署；库名必须明确，`AUTH_SECRET` 和 `RECOVERY_TOKEN` 自动生成、页面不显示。
-4. 回 `/setup` 点「检查配置，完成安装」，通过后跳登录页。
-5. 用 `RECOVERY_TOKEN` 从 `/login?recovery=1` 登录，到设置页填通知邮箱、绑 Passkey 和 TOTP。
+1. Import `insapp-dev/inslog`, choose **Next.js** as the Framework Preset, leave Root Directory empty, and click **Deploy**.
+2. Open `/setup`, fill in the database URI, database name, `RP_ID`, `ORIGIN`, pick your mail and storage providers, and click **Generate .env file**.
+3. Import the downloaded `.env` into Vercel environment variables and redeploy; the DB name must be explicit. `AUTH_SECRET` and `RECOVERY_TOKEN` are generated automatically and never shown on screen.
+4. Return to `/setup` and click **Check configuration & finish setup**. On success you'll be redirected to the sign-in page.
+5. Sign in from `/login?recovery=1` with `RECOVERY_TOKEN`, then set your notification email and bind Passkey and TOTP in Settings.
 
-自部署：把 `.env` 放到项目根目录，`npm run build && npm run start`，重启服务。非 Vercel 可使用本地文件存储；Vercel 只能用 MongoDB 存设置。
+Self-hosting: put `.env` in the project root, run `npm run build && npm run start`, and restart the service. Non-Vercel deployments can use local file storage; on Vercel, settings must be stored in MongoDB.
 
-**程序不会写服务器环境变量。** 所有环境变量都是机密，只放服务端 `.env` / 平台后台，不进文章、截图、聊天或公开仓库。站点没有重置流程；恢复密钥用完后建议自行删除，不删也不报错。
+**The app never writes server environment variables for you.** All env vars are secrets and stay in your server-side `.env` / platform dashboard — never in posts, screenshots, chats, or public repos. There is no reset flow; after using `RECOVERY_TOKEN`, you may delete it manually (leaving it in place causes no error).
 
-MongoDB 库名必须明确：`MONGODB_DB_NAME` 或连接串路径；填一个不存在的库名会自动创建。Vercel 上 Atlas 白名单需放开 `0.0.0.0/0`。
+The MongoDB database name must be explicit: `MONGODB_DB_NAME` or the path in the connection URI; a non-existent database name is created automatically. On Vercel, allow `0.0.0.0/0` in Atlas Network Access.
 
-`NEXT_PUBLIC_SITE_URL` 可选，不填回退 `ORIGIN`；`SETTINGS_STORE` 可选 `mongodb` / `file`；界面语言在设置页切换。
+`NEXT_PUBLIC_SITE_URL` is optional and falls back to `ORIGIN`; `SETTINGS_STORE` can be `mongodb` or `file`; UI language is switched in Settings.
 
-## 本地开发
+## Local development
 
 ```bash
 npm install
 npm run dev
 ```
 
-常用命令：
+Useful commands:
 
 ```bash
-node scripts/test-connection.mjs  # 只读连通测试
-node scripts/seed-demo.mjs        # 演示数据
-npm run backup                    # 导出文章 / 标签 / 设置，不导出凭据
+node scripts/test-connection.mjs  # read-only connectivity test
+node scripts/seed-demo.mjs        # seed demo data
+npm run backup                    # export posts / tags / settings, excluding credentials
 npx tsc --noEmit
 npm run build
 ```
 
-仓库无 test / lint 脚本，验收以上述命令加具体行为核对为准。
+There are no test / lint scripts; verify with the commands above plus manual behavior checks.
 
-## 参与开发
+## Contributing
 
-- 改动走 `nightly`，先推上去跑一段确认没问题，再由维护者确认同步到 `main`；`main` 是发布分支，任何时候都不擅自推。
-- 发布命令：`npm run release`（在 `nightly` 上执行，force push nightly → main）。正式版本由维护者另打 tag 并创建 GitHub Release。
-- 提交信息用中文短句，说清做了什么即可。
-- 代码注释用中文，文件编码 UTF-8。
-- 改界面文案同步 `locales/en.json`；缺翻译回退中文。
-- 不引入主题模板 / 外观预设；不过度设计。
+- Send changes to `nightly`, let them run there for a while to confirm they're solid, then have a maintainer sync to `main`; `main` is the release branch and must never be pushed to directly.
+- Release command: `npm run release` (run on `nightly`, force-pushes nightly → main). Formal versions are tagged and published as GitHub Releases by the maintainer.
+- Commit messages are short Chinese sentences describing what changed.
+- Code comments are in Chinese, files encoded in UTF-8.
+- When changing UI copy, update `locales/en.json`; missing translations fall back to Chinese.
+- No theme templates / appearance presets; no over-design.
 
-## 协议
+## License
 
-MIT License，附加要求：公开部署必须在页脚保留指向源码仓库的可见链接，链接固定在 `src/components/SiteFooter.tsx`，不进设置。
+MIT License, with an additional requirement: public deployments must keep a visible link to the source repository in the footer. The link is fixed in `src/components/SiteFooter.tsx` and is not configurable in Settings.

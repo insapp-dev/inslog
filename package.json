@@ -1,7 +1,7 @@
 {
   "name": "@insapp-dev/inslog",
   "version": "0.2.1",
-  "description": "一个基于 Node.js + Next.js 的 Blog APP：让作者专注于写作，让读者专注于阅读。",
+  "description": "A minimal self-hosted blog app built with Node.js + Next.js: let authors focus on writing, and readers focus on reading.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -10,6 +10,7 @@
   "homepage": "https://inslog.insapp.tech",
   "files": [
     "README.md",
+    "README.zh-CN.md",
     "LICENSE",
     "package.json",
     "next.config.ts",
